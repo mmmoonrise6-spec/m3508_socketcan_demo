@@ -4,6 +4,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* 与 STM32 工程里的 motor_measure_t 完全一致 */
 typedef struct
 {
@@ -27,5 +31,12 @@ bool motor_3508_get_feedback(motor_measure_t *feedback);
 /* 对应 STM32 的 cmd_motor()：打包并发送一帧 4 电机电流控制报文 */
 int cmd_motor(uint32_t stdid, int16_t motor1, int16_t motor2,
               int16_t motor3, int16_t motor4);
+
+/* 累计收到的有效 0x201 反馈帧数（用于统计接收帧率） */
+uint32_t app_can_rx_count(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // M3508_SOCKETCAN_APP_CAN_H

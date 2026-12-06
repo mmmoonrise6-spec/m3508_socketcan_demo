@@ -28,6 +28,7 @@ static pthread_mutex_t feedback_mutex = PTHREAD_MUTEX_INITIALIZER;
 static motor_measure_t motor_3508_measure;
 static uint64_t motor_3508_feedback_tick_ms = 0;
 static bool motor_3508_feedback_valid = false;
+static uint32_t rx_frame_count = 0; /* 累计收到的有效 0x201 帧数（Web 调试器用来算帧率） */
 
 static bool is_rx_running(void)
 {
@@ -119,6 +120,7 @@ static void *can_rx_thread_fn(void *arg)
             motor_3508_measure.temperate = temperate;
             motor_3508_feedback_tick_ms = tick_ms;
             motor_3508_feedback_valid = true;
+            rx_frame_count++;
             pthread_mutex_unlock(&feedback_mutex);
         }
     }
@@ -239,6 +241,14 @@ bool motor_3508_get_feedback(motor_measure_t *feedback)
 
     pthread_mutex_unlock(&feedback_mutex);
     return fresh;
+}
+
+uint32_t app_can_rx_count(void)
+{
+    pthread_mutex_lock(&feedback_mutex);
+    const uint32_t count = rx_frame_count;
+    pthread_mutex_unlock(&feedback_mutex);
+    return count;
 }
 
 int cmd_motor(uint32_t stdid, int16_t motor1, int16_t motor2,

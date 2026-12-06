@@ -3,6 +3,10 @@
 
 #include "app_can.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define M3508_MOTOR_POSITION_PID_KP       0.3f
 #define M3508_MOTOR_POSITION_PID_KI       0.0f
 #define M3508_MOTOR_POSITION_PID_KD       0.0f
@@ -46,5 +50,9 @@ extern motor_t motor_3508;
 
 void PID_init(pid_type_def *pid, const float PID[3], float max_out, float max_iout);
 float PID_calc(pid_type_def *pid, float ref, float set);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // M3508_SOCKETCAN_PID_H
