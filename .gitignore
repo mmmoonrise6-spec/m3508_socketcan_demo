@@ -1,0 +1,29 @@
+# Build directories (CMake / CLion)
+build/
+cmake-build-*/
+out/
+
+# Compiled Object files & Executables
+*.o
+*.obj
+*.a
+*.so
+*.out
+*.d
+
+# CMake generated files (if accidentally run in source tree)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
