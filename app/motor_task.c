@@ -12,7 +12,7 @@
 #define CONTROL_PERIOD_MS 10L
 
 /* 与你原 STM32 工程 motor_task.c 完全一致的 PID 参数 */
-static const float speed_gains[3] = {4.0f, 0.0f, 0.0f}; /* Kp, Ki, Kd */
+static const float speed_gains[3] = {4.0f, 0.2f, 0.0f}; /* Kp, Ki, Kd */
 static const float speed_max_out = 1000.0f;             /* 电流指令限幅 */
 static const float speed_max_iout = 300.0f;             /* 积分项限幅 */
 
