@@ -54,8 +54,8 @@ void motor_task_run(const char *ifname, float target_rpm,
         return;
     }
 
-    printf("[Controller] 已启动 100 Hz 速度闭环（接口：%s，目标转速：%.1f rpm，Kp=%.2f）\n",
-           ifname, target_rpm, speed_gains[0]);
+    printf("[Controller] 已启动 100 Hz 速度闭环（接口：%s，目标转速：%.1f rpm，Kp=%.2f, Ki=%.2f, Kd=%.2f）\n",
+           ifname, target_rpm, speed_gains[0], speed_gains[1], speed_gains[2]);
     printf("             按 Ctrl+C 安全停机（退出前会自动下发 0 电流）。\n");
     fflush(stdout);
 
