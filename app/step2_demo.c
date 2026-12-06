@@ -1,25 +1,24 @@
-#define _DEFAULT_SOURCE
-
 #include "app_can.h"
 
 #include <signal.h>
-#include <stdatomic.h>
 #include <stdio.h>
 #include <time.h>
 
-static atomic_bool keep_running = true;
+/* POSIX 标准规定：信号处理函数里最安全的标志类型是 volatile sig_atomic_t */
+static volatile sig_atomic_t keep_running = 1;
 
 static void handle_sigint(int sig)
 {
     (void)sig;
-    atomic_store(&keep_running, false);
+    keep_running = 0;
 }
 
 static void sleep_ms(long ms)
 {
-    struct timespec req;
-    req.tv_sec = ms / 1000;
-    req.tv_nsec = (ms % 1000) * 1000000L;
+    struct timespec req = {
+        .tv_sec = ms / 1000,
+        .tv_nsec = (ms % 1000) * 1000000L,
+    };
     nanosleep(&req, NULL);
 }
 
@@ -40,7 +39,7 @@ int main(int argc, char *argv[])
     bool last_ok = false;
     int print_div = 0;
 
-    while (atomic_load(&keep_running))
+    while (keep_running)
     {
         motor_measure_t fb = {0};
         const bool ok = motor_3508_get_feedback(&fb);
